@@ -1,91 +1,104 @@
-<p align="right"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
-<!-- All visual assets are stored in this repository. No third-party rendering endpoint. -->
+<p align="right"><code><b>EN</b></code> · <a href="README.zh-CN.md"><code>简体中文</code></a></p>
+
+<!-- All visual assets are self-hosted in this repository. Zero third-party rendering endpoints. -->
+<p align="center">
+  <img src="assets/hero-en.png" alt="ethever.eth — Turning bytecode into behavior. Reverse Engineer · EVM Security · Program Analysis" width="100%" />
+</p>
+
+<p align="center">
+  <code>RUST</code> &nbsp;·&nbsp;
+  <code>EVM BYTECODE</code> &nbsp;·&nbsp;
+  <code>SYMBOLIC EXECUTION</code> &nbsp;·&nbsp;
+  <code>SMT / Z3</code> &nbsp;·&nbsp;
+  <code>REPRODUCIBLE ANALYSIS</code>
+</p>
+
+<br />
+
+### `// 00 · IDENTITY`
+
+I'm **ethever**, a reverse engineer focused on **Ethereum Virtual Machine (EVM) security and program analysis**. I build Rust tooling to uncover what smart contracts actually execute — from raw bytecode and execution traces to state-dependent behavior, especially when source code or trustworthy metadata does not exist.
+
+> **Understand the behavior. Make the assumptions explicit. Reproduce the result.**
+
+<br />
+
+### `// 01 · EXECUTION & ANALYSIS PIPELINE`
+
+Working toward practical bytecode-level security analysis: preserving execution context, verifying findings via concrete fork replay, and making explicit trade-offs between exploration coverage and computational cost.
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-mobile.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/header-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="ethever — Turning bytecode into behavior. Reverse engineering, EVM security, and program analysis." src="assets/header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg" />
+  <img src="assets/pipeline-dark.svg" alt="EVM bytecode and chain state to IR/CFG, symbolic SMT solving, concrete replay, and reproducible traces" width="100%" />
 </picture>
-<h1 align="center">ethever</h1>
-<p align="center"><b>Reverse Engineer · EVM Security · Program Analysis</b></p>
-<p align="center"><code>Rust</code> &nbsp; <code>EVM</code> &nbsp; <code>Symbolic Execution</code> &nbsp; <code>Reproducible Analysis</code></p>
-<h2>About</h2>
-<p>I'm <strong>ethever</strong>, a reverse engineer focused on <strong>Ethereum Virtual Machine (EVM) security and program analysis</strong>. I build Rust tooling to understand what smart contracts actually do — from bytecode and execution traces to state-dependent behavior, especially when source code or reliable contract metadata is unavailable.</p>
-<p>My work brings together bytecode analysis, symbolic execution, and on-chain state. I care about both the reasoning behind a finding and the execution context needed to reproduce it.</p>
-<blockquote>
-<p>Understand the behavior. Make the assumptions explicit. Reproduce the result.</p>
-</blockquote>
-<h2>What I work on</h2>
+
+<br />
+
+### `// 02 · RESEARCH FOCUS`
+
 <table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Questions I work on</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Bytecode → semantics</strong></td>
-<td>Recovering control flow, intermediate representations (IR), and contract behavior without source code.</td>
-</tr>
-<tr>
-<td><strong>Paths → constraints</strong></td>
-<td>Combining symbolic and concrete execution, satisfiability modulo theories (SMT) solving, and concrete replay.</td>
-</tr>
-<tr>
-<td><strong>Tokens → state changes</strong></td>
-<td>Understanding ERC-20 transfer fees, mint/burn behavior, permissions, and state-dependent rules.</td>
-</tr>
-<tr>
-<td><strong>State → security</strong></td>
-<td>Analyzing DeFi interactions, cross-contract execution, and behavior against a specified chain state.</td>
-</tr>
-</tbody>
+  <tr>
+    <td width="50%" valign="top">
+      <p><code>01 // BYTECODE ──▶ SEMANTICS</code></p>
+      <p>Recovering control-flow graphs (CFG), intermediate representations (IR), and real contract semantics without source code.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><code>02 // PATHS ──▶ CONSTRAINTS</code></p>
+      <p>Combining symbolic and concrete execution, SMT solving (Z3), and deterministic concrete replay to validate reachable paths.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><code>03 // TOKENS ──▶ STATE DELTAS</code></p>
+      <p>Dissecting ERC-20 transfer taxes, mint/burn mechanics, privileged hooks, and state-dependent execution rules.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><code>04 // STATE ──▶ SECURITY</code></p>
+      <p>Analyzing DeFi protocol interactions, cross-contract call graphs, and exploitability pinned to exact chain state.</p>
+    </td>
+  </tr>
 </table>
-<h2>Current direction</h2>
-<p>I am working toward practical bytecode-level security analysis: preserving execution context, checking findings with concrete replay, and balancing exploration coverage with computational cost.</p>
-<pre><code>bytecode + chain state
-          ↓
-    execution &amp; analysis
-          ↓
-inspectable behavior + reproducible traces
-</code></pre>
-<h2>Tools I use</h2>
+
+<br />
+
+### `// 03 · TOOLCHAIN`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
+  <img src="assets/stack-dark.svg" alt="Toolchain: Rust, Solidity, Linux; Z3, Foundry, Reth; Datalog/Souffle, DuckDB, Parquet; Nix, Git" width="100%" />
+</picture>
+
+<br />
+
+### `// 04 · OPERATING INVARIANTS`
+
 <table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Tools</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Implementation</strong></td>
-<td>Rust · Solidity · Linux</td>
-</tr>
-<tr>
-<td><strong>Execution &amp; analysis</strong></td>
-<td>Z3 · Foundry · Reth</td>
-</tr>
-<tr>
-<td><strong>Rules &amp; data</strong></td>
-<td>Datalog / Soufflé · DuckDB · Parquet</td>
-</tr>
-<tr>
-<td><strong>Reproducibility</strong></td>
-<td>Nix · Git</td>
-</tr>
-</tbody>
+  <tr>
+    <td width="33%" valign="top">
+      <p><code>01 · EXPLICIT ASSUMPTIONS</code></p>
+      <p>State clearly what the analysis models and what it deliberately leaves out.</p>
+    </td>
+    <td width="33%" valign="top">
+      <p><code>02 · EVIDENCE BEFORE CLAIMS</code></p>
+      <p>Strictly separate observed execution, modeled behavior, and unverified hypotheses.</p>
+    </td>
+    <td width="34%" valign="top">
+      <p><code>03 · REPRODUCIBLE CONTEXT</code></p>
+      <p>Pin execution state and measure both path coverage and computational cost.</p>
+    </td>
+  </tr>
 </table>
-<h2>How I approach analysis</h2>
-<ul>
-<li><strong>Explicit assumptions.</strong> State what the analysis models and what it leaves out.</li>
-<li><strong>Evidence before claims.</strong> Separate observed behavior, modeled behavior, and hypotheses.</li>
-<li><strong>Reproducible results.</strong> Keep execution context and evaluate both coverage and computational cost.</li>
-</ul>
-<hr />
-<p align="center"><sub>Bytecode first. Behavior matters. Evidence over assumptions.</sub></p>
+
+<br />
+
+---
+
+<p align="center">
+  <sub><code>0x6080604052</code> &nbsp;·&nbsp; Bytecode first. Behavior matters. Evidence over assumptions.</sub>
+</p>
+
 <!--
 Add selected projects only after their public URLs, your role, and results are confirmed.
 Do not add private repository names, internal implementation details, guessed contact

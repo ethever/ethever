@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="196" viewBox="0 0 960 196" role="img" aria-labelledby="t d">
+  <title id="t">Systems and Analysis Toolchain</title>
+  <desc id="d">Four-layer toolchain matrix: Implementation (Rust, Solidity, Linux), Execution and Analysis (Z3, Foundry, Reth), Rules and Data (Datalog/Souffle, DuckDB, Parquet), Reproducibility (Nix, Git).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06090F"/>
+      <stop offset="100%" stop-color="#0B111C"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#334155" fill-opacity="0.5"/>
+    </pattern>
+  </defs>
+  <style>
+    .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="959" height="195" rx="14" fill="url(#bg)" stroke="#1E293B"/>
+  <rect x="1" y="1" width="958" height="194" rx="14" fill="url(#grid)"/>
+
+  <!-- Top Bar -->
+  <text x="22" y="26" class="m" font-size="10" letter-spacing="1.6" fill="#64748B">TOOLCHAIN MATRIX // SYSTEMS · SMT · DATA · REPRODUCIBILITY</text>
+  <text x="938" y="26" text-anchor="end" class="m" font-size="10" fill="#475569">4 LAYERS</text>
+  <line x1="18" y1="38" x2="942" y2="38" stroke="#1E293B"/>
+
+  <!-- Card 1: Implementation -->
+  <g transform="translate(18,52)">
+    <rect width="222" height="126" rx="10" fill="#0D1422" stroke="#1E293B"/>
+    <rect width="222" height="3" rx="1.5" fill="#FF5A1F"/>
+    <text x="14" y="24" class="m" font-size="9.5" letter-spacing="1" fill="#FF7849">01 // IMPLEMENTATION</text>
+    <text x="14" y="45" class="s" font-size="13.5" font-weight="700" fill="#F8FAFC">Core Runtime</text>
+    <rect x="14" y="58" width="52" height="24" rx="5" fill="#1F1616" stroke="#FF5A1F" stroke-opacity="0.55"/>
+    <text x="40" y="74" text-anchor="middle" class="m" font-size="11" font-weight="600" fill="#FDBA74">Rust</text>
+    <rect x="73" y="58" width="76" height="24" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="111" y="74" text-anchor="middle" class="m" font-size="11" fill="#E2E8F0">Solidity</text>
+    <rect x="156" y="58" width="52" height="24" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="182" y="74" text-anchor="middle" class="m" font-size="11" fill="#E2E8F0">Linux</text>
+    <text x="14" y="109" class="m" font-size="9.5" fill="#64748B">low-overhead native tooling</text>
+  </g>
+
+  <!-- Card 2: Execution & Analysis -->
+  <g transform="translate(252,52)">
+    <rect width="222" height="126" rx="10" fill="#0D1422" stroke="#1E293B"/>
+    <rect width="222" height="3" rx="1.5" fill="#00F0FF"/>
+    <text x="14" y="24" class="m" font-size="9.5" letter-spacing="1" fill="#00F0FF">02 // EXECUTION &amp; SMT</text>
+    <text x="14" y="45" class="s" font-size="13.5" font-weight="700" fill="#F8FAFC">Solver &amp; EVM</text>
+    <rect x="14" y="58" width="42" height="24" rx="5" fill="#081C24" stroke="#00F0FF" stroke-opacity="0.55"/>
+    <text x="35" y="74" text-anchor="middle" class="m" font-size="11" font-weight="600" fill="#67E8F9">Z3</text>
+    <rect x="63" y="58" width="74" height="24" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="100" y="74" text-anchor="middle" class="m" font-size="11" fill="#E2E8F0">Foundry</text>
+    <rect x="144" y="58" width="60" height="24" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="174" y="74" text-anchor="middle" class="m" font-size="11" fill="#E2E8F0">Reth</text>
+    <text x="14" y="109" class="m" font-size="9.5" fill="#64748B">symbolic solving &amp; fork replay</text>
+  </g>
+
+  <!-- Card 3: Rules & Data -->
+  <g transform="translate(486,52)">
+    <rect width="222" height="126" rx="10" fill="#0D1422" stroke="#1E293B"/>
+    <rect width="222" height="3" rx="1.5" fill="#818CF8"/>
+    <text x="14" y="24" class="m" font-size="9.5" letter-spacing="1" fill="#A5B4FC">03 // RULES &amp; DATA</text>
+    <text x="14" y="45" class="s" font-size="13.5" font-weight="700" fill="#F8FAFC">Program Facts</text>
+    <rect x="14" y="58" width="132" height="24" rx="5" fill="#171730" stroke="#818CF8" stroke-opacity="0.5"/>
+    <text x="80" y="74" text-anchor="middle" class="m" font-size="10.5" font-weight="600" fill="#C7D2FE">Datalog / Soufflé</text>
+    <rect x="14" y="88" width="68" height="22" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="48" y="103" text-anchor="middle" class="m" font-size="10.5" fill="#E2E8F0">DuckDB</text>
+    <rect x="89" y="88" width="72" height="22" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="125" y="103" text-anchor="middle" class="m" font-size="10.5" fill="#E2E8F0">Parquet</text>
+  </g>
+
+  <!-- Card 4: Reproducibility -->
+  <g transform="translate(720,52)">
+    <rect width="222" height="126" rx="10" fill="#0D1422" stroke="#1E293B"/>
+    <rect width="222" height="3" rx="1.5" fill="#10B981"/>
+    <text x="14" y="24" class="m" font-size="9.5" letter-spacing="1" fill="#34D399">04 // REPRODUCIBILITY</text>
+    <text x="14" y="45" class="s" font-size="13.5" font-weight="700" fill="#F8FAFC">Hermetic Context</text>
+    <rect x="14" y="58" width="52" height="24" rx="5" fill="#0B1F1B" stroke="#10B981" stroke-opacity="0.55"/>
+    <text x="40" y="74" text-anchor="middle" class="m" font-size="11" font-weight="600" fill="#6EE7B7">Nix</text>
+    <rect x="74" y="58" width="52" height="24" rx="5" fill="#111827" stroke="#334155"/>
+    <text x="100" y="74" text-anchor="middle" class="m" font-size="11" fill="#E2E8F0">Git</text>
+    <text x="14" y="109" class="m" font-size="9.5" fill="#64748B">pinned builds &amp; trace diffs</text>
+  </g>
+</svg>
